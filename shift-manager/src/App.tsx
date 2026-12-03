@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { createDemoData } from './data/demoData'
+import { markAbsent } from './domain/scheduling'
 import type { Schedule, Shift } from './domain/models'
 import { ShiftList } from './components/ShiftList'
 import { EmployeeList } from './components/EmployeeList'
@@ -7,13 +8,21 @@ import { ReplacementPanel } from './components/ReplacementPanel'
 import './App.css'
 
 export default function App({ initialState }: { initialState?: Schedule }) {
-  const [state] = useState(() => initialState ?? createDemoData())
+  const [state, setState] = useState(() => initialState ?? createDemoData())
+  const [notice, setNotice] = useState('')
   const [view, setView] = useState<'shifts' | 'employees'>('shifts')
   const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
   const openCount = state.shifts.filter(shift => !shift.employeeId && shift.status === 'pending').length
   const completedCount = state.shifts.filter(shift => shift.status === 'completed').length
   const closePanel = () => { setSelectedShift(null); trigger.current?.focus() }
+
+  const handleAbsence = (employeeId: string) => {
+    const employee = state.employees.find(item => item.id === employeeId)
+    if (!employee) return
+    setState(current => markAbsent(current, employeeId))
+    setNotice(`${employee.name} merkitty poissaolevaksi`)
+  }
 
   return <div className="app-shell">
     <header className="topbar"><a className="brand" href="#main">vuoro<span>.</span></a><span className="brand-caption">Siivouspalveluiden työnjohto</span><span className="demo-label">Kuvitteellinen demo</span></header>
@@ -31,11 +40,11 @@ export default function App({ initialState }: { initialState?: Schedule }) {
       <div className="workspace">
         <section className="content-panel" aria-label={view === 'shifts' ? 'Päivän työvuorot' : 'Työntekijäluettelo'}>
           <div className="section-heading"><h2>{view === 'shifts' ? 'Päivän työvuorot' : 'Tiimi'}</h2><span>{view === 'shifts' ? `${state.shifts.length} vuoroa` : `${state.employees.length} työntekijää`}</span></div>
-          {view === 'shifts' ? <ShiftList state={state} onReplace={(shift, element) => { trigger.current = element; setSelectedShift(shift) }} /> : <EmployeeList employees={state.employees} />}
+          {view === 'shifts' ? <ShiftList state={state} onReplace={(shift, element) => { trigger.current = element; setSelectedShift(shift) }} /> : <EmployeeList employees={state.employees} onAbsent={handleAbsence} />}
         </section>
         {selectedShift && <ReplacementPanel shift={selectedShift} onClose={closePanel} />}
       </div>
-      <p className="scaffold-note" role="status">Käyttöliittymän luonnos · Poissaolot, sijaisvalinta ja tallennus toteutetaan seuraavaksi.</p>
+      <p className="scaffold-note" role="status">{notice || 'Merkitse poissaolo Työntekijät-näkymässä. Sijaisvalinta ja tallennus toteutetaan seuraavaksi.'}</p>
     </main>
     <footer>Vuoro — työnjohdon minidemo<span>Kaikki henkilöt ja kohteet ovat kuvitteellisia.</span></footer>
   </div>

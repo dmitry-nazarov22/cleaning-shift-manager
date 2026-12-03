@@ -1,20 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { createDemoData } from '../data/demoData'
-import { assignReplacement, canAssign, getStats, markAbsent, rankCandidates } from './scheduling'
+import { assignReplacement, canAssign, getStats, rankCandidates } from './scheduling'
 
 // Expected RED: real assertions, no skip/fails markers. Each test becomes a normal
 // regression test (rename the file) when its contract is implemented.
 describe('pending scheduling contracts', () => {
-  test('absence releases every pending shift and preserves completed history without mutating input', () => {
-    const state = createDemoData()
-    const before = structuredClone(state)
-    const next = markAbsent(state, 'anna')
-    expect(next.employees.find(e => e.id === 'anna')?.available).toBe(false)
-    expect(next.shifts.filter(s => s.status === 'pending' && s.employeeId === 'anna')).toEqual([])
-    expect(next.shifts.find(s => s.id === 'clinic')).toEqual(before.shifts.find(s => s.id === 'clinic'))
-    expect(next.shifts.find(s => s.id === 'shop')).toEqual(before.shifts.find(s => s.id === 'shop'))
-    expect(state).toEqual(before)
-  })
   test('available employee without conflicts is eligible', () => {
     const state = createDemoData()
     expect(canAssign(state, 'sara', state.shifts[0])).toBe(true)

@@ -13,4 +13,4 @@ npm run build
 
 Juurikansion asennus asentaa myös sovelluksen riippuvuudet. Tuotantotiedostot syntyvät kansioon `shift-manager/dist/`.
 
-Tämä on tarkoituksella keskeneräinen TDD-runko. Navigointi ja sijaispaneelin avaaminen toimivat; poissaolojen käsittely, sijaisen vahvistaminen ja tallennus odottavat toteutusta. `npm test` tarkistaa rungon, `npm run test:pending` näyttää keskeneräisten toimintojen aidosti punaiset testit. Tarkemmat tulokset sovelluksen README-tiedostossa.
+Tämä on tarkoituksella keskeneräinen TDD-runko. Navigointi, sijaispaneelin avaaminen ja poissaolojen kirjaus toimivat. Poissaolo vapauttaa odottavat vuorot ja säilyttää valmistuneet. Sijaisen vahvistaminen ja tallennus odottavat toteutusta. `npm test` tarkistaa rungon, `npm run test:pending` näyttää keskeneräisten toimintojen aidosti punaiset testit. Tarkemmat tulokset sovelluksen README-tiedostossa.

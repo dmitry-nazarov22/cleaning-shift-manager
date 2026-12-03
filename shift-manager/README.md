@@ -18,7 +18,15 @@ npm run test:all
 
 `npm test` suorittaa vain rungon valmiit tarkistukset. `npm run test:pending` ja `npm run test:all` palauttavat tarkoituksella virhekoodin 1, kunnes liiketoiminnot toteutetaan. Testejä ei ole ohitettu eikä merkitty automaattisesti hyväksyttäviksi epäonnistumisiksi. Pelkkä vihreä `npm test` ei tarkoita sovelluksen olevan valmis.
 
-## Tarkistettu lähtötilanne 3.12.2026
+## Vaihe 1 valmis: poissaolot
+
+Työntekijät-näkymän **Merkitse poissaolo** merkitsee työntekijän poissaolevaksi ja vapauttaa hänen kaikki odottavat vuoronsa. Valmistuneet vuorot sekä muiden työntekijöiden varaukset säilyvät. Avoimien vuorojen laskuri päivittyy heti ja onnistuminen ilmoitetaan suomeksi.
+
+Testaa: merkitse Anna Aalto poissaolevaksi. Avoimia vuoroja tulee 3; Ratapihankadun toimisto ja Koivulan koulu ovat ilman työntekijää. Klinikka Valon valmistunut vuoro pysyy Annalla ja Kauppakeskus Aava Mikalla. Näkymän vaihtaminen säilyttää muutoksen, mutta sivun lataaminen palauttaa alkutilan, kunnes tallennus toteutetaan.
+
+Nykytila: **8 aktiivista testiä läpäisee**, **16 keskeneräisten toimintojen testiä epäonnistuu odotetusti**. Tuotantokooste ja ESLint läpäisevät. Poissaolon yksikkö- ja käyttöliittymäsopimukset on siirretty aktiivisiin `absence.test.ts`- ja `App.absence.test.tsx`-tiedostoihin. Mukana ovat myös toistuvan poissaolon turvallisuus ja tuntemattoman työntekijän hylkäys.
+
+## Tarkistettu lähtötilanne 3.12.2026 (alkuperäinen runko)
 
 | Tarkistus | Tulos |
 | --- | --- |
@@ -35,7 +43,7 @@ Ajoitussääntöjen ja tallennuksen testit päätyvät nimettyihin `NotImplement
 1. Toteuta `src/domain/scheduling.ts` puhtaina funktioina. Poissaolo vapauttaa työntekijän kaikki odottavat vuorot ja säilyttää valmistuneet sekä muiden työntekijöiden vuorot. Älä muuta syötettä.
 2. Tarkista saatavuus ja saman päivän päällekkäisyydet. Välit ovat puoliavoimia: alku kuuluu vuoroon, loppu ei. Vierekkäiset vuorot ovat sallittuja. Eri päivien kellonajat eivät aiheuta ristiriitaa.
 3. Järjestä sopivat ehdokkaat kohdepäivän varattujen tuntien mukaan pienimmästä suurimpaan (myös valmistuneet tunnit), tasatilanteessa nimen mukaan. Ei ehdokkaita: jätä vuoro avoimeksi. Hylkää tuntemattomat tunnisteet, poissaolevat, päällekkäisyydet ja valmistuneen vuoron muutos.
-4. Toteuta tilastot ja kytke poissaolon kirjaus sekä sijaisen vahvistus React-tilaan. Tilastot tulee johtaa nykyisestä tilasta; rungon nykyiset laskurit näyttävät vain alkutilaa. Lisää valittavat ehdokkaat ja tyhjän tuloksen varoitus paneeliin.
+4. Toteuta tilastot ja kytke poissaolon kirjaus sekä sijaisen vahvistus React-tilaan. Tilastot tulee johtaa nykyisestä tilasta; laskurit päivittyvät jo poissaolon jälkeen. Lisää valittavat ehdokkaat ja tyhjän tuloksen varoitus paneeliin.
 5. Toteuta `src/persistence/storage.ts`: versionoitu avain `vuoro:demo:v1`, JSON-tallennus, rakenteen tarkistus, turvallinen paluu siemendataan ja palautus. Kytke sovelluksen käynnistys ja tilamuutokset tallennukseen. Käsittele myös selaimen tallennuksen estot.
 6. Kun yhden tiedoston kaikki sopimukset ovat vihreitä, nimeä `*.pending.test.*` tavalliseksi `*.test.*`-tiedostoksi. Päivitä samalla `test:pending`-komennon tiedostoluettelo. Lopuksi poista erottelu ja aja kaikki testit oletuskomennolla.
 7. Tarkista koko työnkulku selaimessa, tee pienet atomiset commitit ja julkaise vasta erillisestä luvasta.
@@ -63,6 +71,6 @@ Nykyisiä Vercel-asetuksia ei muutettu etäpalvelussa eikä GitHubiin lähetetty
 
 Esimerkkipäivä on aina perjantai 4.12.2026, ja kaikki nimet sekä kohteet ovat kuvitteellisia. Poissaolo koskee tässä demossa koko aineiston odottavia vuoroja; päivämäärävälejä ei vielä mallinneta. Vuorot ovat saman päivän sisällä, paikallisia kellonaikoja. Matka-aikoja, yövuoroja, lepoaikoja, osaamisvaatimuksia, työehtosopimuksia ja palkkalaskentaa ei arvioida.
 
-Ei kirjautumista, palvelinta, monen käyttäjän synkronointia tai pysyvää tietokantaa. Paikallinen tallennus ja palautus ovat vielä toteuttamatta. Siksi rungon poissaolo-, vahvistus- ja palautuspainikkeet ovat pois käytöstä ja keskeneräisyys kerrotaan näkymässä. Aikajana ja kannattavuuslaskuri jäävät tämän rungon ulkopuolelle.
+Ei kirjautumista, palvelinta, monen käyttäjän synkronointia tai pysyvää tietokantaa. Paikallinen tallennus ja palautus ovat vielä toteuttamatta. Vahvistus- ja palautuspainikkeet ovat edelleen pois käytöstä ja keskeneräisyys kerrotaan näkymässä. Poissaolon kirjaus on käytössä. Aikajana ja kannattavuuslaskuri jäävät tämän rungon ulkopuolelle.
 
 Alkuperäisessä repositoriossa juuren `node_modules`-tiedostoja oli jo versionhallinnassa. Niitä ei poistettu tästä työstä; juuren uusi ohitustiedosto estää uusien riippuvuustiedostojen lisäämisen, mutta jo seurattujen siivous kannattaa tehdä myöhemmin omana huoltocommittinaan.
