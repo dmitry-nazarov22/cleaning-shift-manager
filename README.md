@@ -1,8 +1,12 @@
 # Vuoro
 
-Siivouspalveluiden työnjohdon minidemo: poissaolojen kirjaus, sopivien sijaisten löytäminen ja vuorojen vahvistaminen. Suomenkielinen käyttöliittymä, englanninkielinen lähdekoodi ja commitit.
+Siivouspalveluiden työnjohdon minidemo. Poissaolojen kirjaus, sopivien sijaisten ehdottaminen ja vuorojen vahvistaminen.
 
-Sovellus on kansiossa `shift-manager/`. Katso [käyttöohje, testit ja rajaukset](shift-manager/README.md).
+React · TypeScript · Vite · Vitest
+
+## Kehitys
+
+Node.js 22.19+ ja npm 10+. Aja repositorion juuressa:
 
 ```sh
 npm ci
@@ -12,8 +16,12 @@ npm run lint
 npm run build
 ```
 
-Juurikansion asennus asentaa myös sovelluksen riippuvuudet. Tuotantotiedostot syntyvät kansioon `shift-manager/dist/`.
+Sovellus: `shift-manager/` · Tuotantokooste: `shift-manager/dist/` · 49 testiä.
 
-Poissaolot ja sijaisvaraukset tallennetaan samaan selaimeen ja palautetaan sivun lataamisen jälkeen. **Palauta demo** palauttaa kuvitteellisen alkutilan vahvistuksen jälkeen. Tallennuksen epäonnistumisesta näytetään varoitus; sovellusta voi silti käyttää sivun muistissa.
+## Demo
 
-Kaikki **49 testiä** ovat aktiivisia ja läpäisevät. `npm test` suorittaa koko testijoukon; erillistä keskeneräisten testien komentoa ei enää ole. Tuotantokooste ja ESLint läpäisevät.
+Merkitse työntekijä poissaolevaksi ja valitse vapautuneelle vuorolle sijainen. Ehdokkaat järjestetään saatavuuden ja työkuorman perusteella, ilman päällekkäisiä vuoroja.
+
+Muutokset tallentuvat selaimeen. **Palauta demo** palauttaa alkutilan vahvistuksen jälkeen.
+
+Kaikki tiedot ovat kuvitteellisia. Ei taustapalvelinta tai käyttäjätunnuksia. Ajoitussäännöt eivät huomioi matka- tai lepoaikoja.
