@@ -1,27 +1,36 @@
 # Vuoro
 
-Siivouspalveluiden työnjohdon minidemo. Poissaolojen kirjaus, sopivien sijaisten ehdottaminen ja vuorojen vahvistaminen.
+Siivouspalveluiden työnjohdon minidemo: poissaolot, sopivien sijaisten ehdottaminen ja vuorojen vahvistaminen.
 
-React · TypeScript · Vite · Vitest
+**React · TypeScript · Vite · Vitest**
 
-## Kehitys
+Suomenkielinen käyttöliittymä · Englanninkielinen lähdekoodi ja commitit
+
+## Käynnistys
 
 Node.js 22.19+ ja npm 10+. Aja repositorion juuressa:
 
 ```sh
 npm ci
 npm run dev
-npm test
-npm run lint
-npm run build
 ```
 
-Sovellus: `shift-manager/` · Tuotantokooste: `shift-manager/dist/` · 49 testiä.
+| Komento | Tarkoitus |
+| --- | --- |
+| `npm test` | Kaikki 49 testiä |
+| `npm run lint` | ESLint |
+| `npm run build` | Tuotantokooste |
+
+Sovellus on kansiossa `shift-manager/`. Juurikansion asennus asentaa myös sen riippuvuudet. Tuotantokooste: `shift-manager/dist/`.
 
 ## Demo
 
-Merkitse työntekijä poissaolevaksi ja valitse vapautuneelle vuorolle sijainen. Ehdokkaat järjestetään saatavuuden ja työkuorman perusteella, ilman päällekkäisiä vuoroja.
+Merkitse työntekijä poissaolevaksi, valitse vapautuneelle vuorolle sopiva sijainen ja vahvista varaus. Valmistuneet vuorot säilyvät. Ehdokkaat järjestetään työkuorman mukaan; poissaolevat ja päällekkäiset varaukset suljetaan pois.
 
-Muutokset tallentuvat selaimeen. **Palauta demo** palauttaa alkutilan vahvistuksen jälkeen.
+Muutokset säilyvät selaimessa sivun latauksen yli. **Palauta demo** palauttaa alkutilan vahvistuksen jälkeen. Tallennusvirheestä varoitetaan ja käyttö jatkuu muistissa.
 
-Kaikki tiedot ovat kuvitteellisia. Ei taustapalvelinta tai käyttäjätunnuksia. Ajoitussäännöt eivät huomioi matka- tai lepoaikoja.
+**Tarkistettu 3.12.2026:** kaikki 49 testiä, tuotantokooste ja lint hyväksytty. Kaikki testit ovat aktiivisia.
+
+Kaikki tiedot ovat kuvitteellisia. Ei kirjautumista, taustapalvelinta tai monen käyttäjän synkronointia. Ajoitussäännöt eivät huomioi esimerkiksi matka- tai lepoaikoja.
+
+[Käyttöesimerkki, säännöt, rakenne ja julkaisu →](shift-manager/README.md)
