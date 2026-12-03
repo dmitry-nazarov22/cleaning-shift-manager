@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "npm --prefix shift-manager run dev",
-    "build": "npm --prefix shift-manager run build",
+    "build": "npm --prefix shift-manager run build -- --outDir ../dist --emptyOutDir",
     "test": "npm --prefix shift-manager test",
     "lint": "npm --prefix shift-manager run lint",
     "postinstall": "npm --prefix shift-manager ci"
