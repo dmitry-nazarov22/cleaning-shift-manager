@@ -52,7 +52,7 @@ main { padding-top: var(--space-12); min-height: 72vh; }
 .candidate-hours { display: block; font-size: 12px; color: var(--muted); margin-top: var(--space-1); }
 .candidate-empty { border-top: 1px solid var(--border); padding: var(--space-6) 0; margin-top: var(--space-6); }
 .candidate-empty h3 { color: var(--warning); margin-bottom: var(--space-2); }
-.confirmation-note { margin-top: var(--space-3); }
+.assignment-error { color: var(--danger); font-size: 12px; margin-bottom: var(--space-4); }
 .primary { width: 100%; background: var(--primary); color: white; }
 .scaffold-note { margin: var(--space-6) 0 var(--space-12); font-size: 12px; }
 footer { display: flex; justify-content: space-between; gap: var(--space-4); border-top: 1px solid var(--border); padding: var(--space-6) 0; color: var(--muted); font-size: 11px; }

@@ -16,7 +16,7 @@ test('no eligible employee produces an actionable warning with no confirmation',
   expect(screen.getByRole('button', { name: 'Vahvista sijainen' })).toBeDisabled()
 })
 
-test('panel lists only eligible candidates in workload order and selection does not assign yet', async () => {
+test('panel lists eligible candidates in workload order and requires explicit confirmation', async () => {
   const user = userEvent.setup()
   render(<App />)
   await user.click(screen.getByRole('button', { name: 'Etsi sijainen: Sataman aula' }))
@@ -29,7 +29,7 @@ test('panel lists only eligible candidates in workload order and selection does 
   expect(within(panel).getByRole('radio', { name: /Anna Aalto.*8 h/ })).toBeVisible()
   await user.click(candidates[0])
   expect(candidates[0]).toBeChecked()
-  expect(screen.getByRole('button', { name: 'Vahvista sijainen' })).toBeDisabled()
+  expect(screen.getByRole('button', { name: 'Vahvista sijainen' })).toBeEnabled()
   expect(within(screen.getByRole('article', { name: 'Sataman aula' })).getByText('Ilman työntekijää')).toBeVisible()
   expect(screen.getByLabelText('Avoimet vuorot')).toHaveTextContent('1')
 })

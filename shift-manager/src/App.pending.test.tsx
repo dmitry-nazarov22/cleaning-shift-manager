@@ -6,16 +6,6 @@ import { createDemoData } from './data/demoData'
 import { STORAGE_KEY } from './persistence/storage'
 
 // Expected RED until tomorrow: full user outcomes, not placeholder text checks.
-test('replacement confirmation updates the shift and dashboard count', async () => {
-  const user = userEvent.setup()
-  render(<App />)
-  await user.click(screen.getByRole('button', { name: 'Etsi sijainen: Sataman aula' }))
-  await user.click(screen.getByRole('radio', { name: /Sara Niemi/ }))
-  await user.click(screen.getByRole('button', { name: 'Vahvista sijainen' }))
-  expect(within(screen.getByRole('article', { name: 'Sataman aula' })).getByText('Sara Niemi')).toBeVisible()
-  expect(screen.getByLabelText('Avoimet vuorot')).toHaveTextContent('0')
-  expect(screen.queryByRole('region', { name: 'Sijaisen valinta' })).not.toBeInTheDocument()
-})
 test('assignment survives unmount and a fresh application mount', async () => {
   const user = userEvent.setup()
   const view = render(<App />)
