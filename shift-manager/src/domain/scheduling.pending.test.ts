@@ -1,47 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import { createDemoData } from '../data/demoData'
-import { assignReplacement, canAssign, getStats, rankCandidates } from './scheduling'
+import { assignReplacement, getStats } from './scheduling'
 
 // Expected RED: real assertions, no skip/fails markers. Each test becomes a normal
 // regression test (rename the file) when its contract is implemented.
 describe('pending scheduling contracts', () => {
-  test('available employee without conflicts is eligible', () => {
-    const state = createDemoData()
-    expect(canAssign(state, 'sara', state.shifts[0])).toBe(true)
-  })
-  test('unavailable employee is ineligible', () => {
-    const state = createDemoData()
-    expect(canAssign(state, 'olli', state.shifts[0])).toBe(false)
-  })
-  test('overlap, containment and identical intervals are ineligible', () => {
-    const state = createDemoData()
-    for (const [start, end] of [['09:00', '11:00'], ['07:00', '11:00'], ['08:30', '09:00'], ['08:00', '10:00']]) {
-      expect(canAssign(state, 'mika', { ...state.shifts[0], start, end })).toBe(false)
-    }
-  })
-  test('adjacent shifts are allowed on either side under simplified rules', () => {
-    const state = createDemoData()
-    expect(canAssign(state, 'mika', { ...state.shifts[0], start: '10:00', end: '13:00' })).toBe(true)
-    expect(canAssign(state, 'mika', { ...state.shifts[0], start: '06:00', end: '08:00' })).toBe(true)
-  })
-  test('same time on a different date does not overlap', () => {
-    const state = createDemoData()
-    expect(canAssign(state, 'mika', { ...state.shifts[0], date: '2026-12-05', start: '08:00', end: '10:00' })).toBe(true)
-  })
-  test('no candidate leaves the shift open', () => {
-    const state = createDemoData()
-    state.employees.forEach(e => { e.available = false })
-    const shift = state.shifts.find(s => s.id === 'lobby')!
-    expect(rankCandidates(state, shift)).toEqual([])
-    expect(shift.employeeId).toBeNull()
-  })
-  test('ranks eligible employees by assigned hours on the target day, then name', () => {
-    const state = createDemoData()
-    state.employees.find(e => e.id === 'anna')!.available = false
-    expect(rankCandidates(state, state.shifts[4]).map(e => e.id)).toEqual(['sara', 'mika'])
-    state.employees.push({ id: 'aada', name: 'Aada Demo', available: true })
-    expect(rankCandidates(state, state.shifts[4]).map(e => e.id)).toEqual(['aada', 'sara', 'mika'])
-  })
   test('assignment updates ownership and open-shift statistics without mutating input', () => {
     const state = createDemoData()
     const before = structuredClone(state)
