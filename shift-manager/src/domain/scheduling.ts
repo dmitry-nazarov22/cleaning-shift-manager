@@ -4,7 +4,6 @@ export class NotImplementedError extends Error {
   constructor(feature: string) { super(`Not implemented: ${feature}`); this.name = 'NotImplementedError' }
 }
 
-// Implement remaining contracts against scheduling.pending.test.ts.
 export function markAbsent(state: Schedule, employeeId: string): Schedule {
   if (!state.employees.some(employee => employee.id === employeeId)) {
     throw new Error('Unknown employee')
@@ -57,9 +56,26 @@ export function rankCandidates(state: Schedule, shift: Shift): Employee[] {
     .sort((a, b) => a.minutes - b.minutes || a.employee.name.localeCompare(b.employee.name, 'fi'))
     .map(candidate => candidate.employee)
 }
-export function assignReplacement(_state: Schedule, _shiftId: string, _employeeId: string): Schedule {
-  throw new NotImplementedError('assignReplacement')
+export function assignReplacement(state: Schedule, shiftId: string, employeeId: string): Schedule {
+  const shift = state.shifts.find(item => item.id === shiftId)
+  if (!shift) throw new Error('Unknown shift')
+  const employee = state.employees.find(item => item.id === employeeId)
+  if (!employee) throw new Error('Unknown employee')
+  if (shift.status === 'completed') throw new Error('Shift completed')
+  if (!employee.available) throw new Error('Employee unavailable')
+  if (!canAssign(state, employeeId, shift)) throw new Error('Overlapping shift')
+  if (shift.employeeId !== null) throw new Error('Shift already assigned')
+
+  return {
+    ...state,
+    shifts: state.shifts.map(item => item.id === shiftId ? { ...item, employeeId } : item),
+  }
 }
-export function getStats(_state: Schedule): ScheduleStats {
-  throw new NotImplementedError('getStats')
+
+export function getStats(state: Schedule): ScheduleStats {
+  return {
+    total: state.shifts.length,
+    open: state.shifts.filter(shift => shift.status === 'pending' && shift.employeeId === null).length,
+    completed: state.shifts.filter(shift => shift.status === 'completed').length,
+  }
 }
