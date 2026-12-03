@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run --exclude \"**/*.pending.test.*\"",
     "test:watch": "vitest --exclude \"**/*.pending.test.*\"",
-    "test:pending": "vitest run src/persistence/storage.pending.test.ts src/App.pending.test.tsx",
+    "test:pending": "vitest run src/App.pending.test.tsx",
     "test:all": "vitest run"
   },
   "dependencies": {

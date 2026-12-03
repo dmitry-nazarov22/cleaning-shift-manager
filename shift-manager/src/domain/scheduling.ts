@@ -1,9 +1,5 @@
 import type { Schedule, ScheduleStats, Shift, Employee } from './models'
 
-export class NotImplementedError extends Error {
-  constructor(feature: string) { super(`Not implemented: ${feature}`); this.name = 'NotImplementedError' }
-}
-
 export function markAbsent(state: Schedule, employeeId: string): Schedule {
   if (!state.employees.some(employee => employee.id === employeeId)) {
     throw new Error('Unknown employee')
