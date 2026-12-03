@@ -1,122 +1,42 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useRef, useState } from 'react'
+import { createDemoData } from './data/demoData'
+import type { Schedule, Shift } from './domain/models'
+import { ShiftList } from './components/ShiftList'
+import { EmployeeList } from './components/EmployeeList'
+import { ReplacementPanel } from './components/ReplacementPanel'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App({ initialState }: { initialState?: Schedule }) {
+  const [state] = useState(() => initialState ?? createDemoData())
+  const [view, setView] = useState<'shifts' | 'employees'>('shifts')
+  const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
+  const trigger = useRef<HTMLButtonElement | null>(null)
+  const openCount = state.shifts.filter(shift => !shift.employeeId && shift.status === 'pending').length
+  const completedCount = state.shifts.filter(shift => shift.status === 'completed').length
+  const closePanel = () => { setSelectedShift(null); trigger.current?.focus() }
 
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+  return <div className="app-shell">
+    <header className="topbar"><a className="brand" href="#main">vuoro<span>.</span></a><span className="brand-caption">Siivouspalveluiden työnjohto</span><span className="demo-label">Kuvitteellinen demo</span></header>
+    <nav aria-label="Päänavigaatio">
+      <button aria-current={view === 'shifts' ? 'page' : undefined} onClick={() => { setView('shifts'); setSelectedShift(null) }}>Työvuorot</button>
+      <button aria-current={view === 'employees' ? 'page' : undefined} onClick={() => { setView('employees'); setSelectedShift(null) }}>Työntekijät</button>
+    </nav>
+    <main id="main">
+      <div className="page-heading"><div><p className="eyebrow">Perjantai 4. joulukuuta 2026</p><h1>{view === 'shifts' ? 'Työvuorot' : 'Työntekijät'}</h1><p>Päivän työt. Selkeä kokonaiskuva.</p></div><button disabled title="Demon palautus toteutetaan seuraavaksi">Palauta demo</button></div>
+      <div className="stats" aria-label="Päivän yhteenveto">
+        <div><span>Vuoroja tänään</span><strong>{state.shifts.length}</strong></div>
+        <div><span>Avoimet vuorot</span><strong className="warning-text" aria-label="Avoimet vuorot">{openCount}</strong></div>
+        <div><span>Valmiit vuorot</span><strong aria-label="Valmiit vuorot">{completedCount}</strong></div>
+      </div>
+      <div className="workspace">
+        <section className="content-panel" aria-label={view === 'shifts' ? 'Päivän työvuorot' : 'Työntekijäluettelo'}>
+          <div className="section-heading"><h2>{view === 'shifts' ? 'Päivän työvuorot' : 'Tiimi'}</h2><span>{view === 'shifts' ? `${state.shifts.length} vuoroa` : `${state.employees.length} työntekijää`}</span></div>
+          {view === 'shifts' ? <ShiftList state={state} onReplace={(shift, element) => { trigger.current = element; setSelectedShift(shift) }} /> : <EmployeeList employees={state.employees} />}
+        </section>
+        {selectedShift && <ReplacementPanel shift={selectedShift} onClose={closePanel} />}
+      </div>
+      <p className="scaffold-note" role="status">Käyttöliittymän luonnos · Poissaolot, sijaisvalinta ja tallennus toteutetaan seuraavaksi.</p>
+    </main>
+    <footer>Vuoro — työnjohdon minidemo<span>Kaikki henkilöt ja kohteet ovat kuvitteellisia.</span></footer>
+  </div>
 }
-
-export default App
