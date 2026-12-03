@@ -41,8 +41,18 @@ main { padding-top: var(--space-12); min-height: 72vh; }
 .panel-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
 .panel-heading .eyebrow { font-size: 10px; }
 .replacement-panel > h2 { margin: var(--space-4) 0 var(--space-2); }
-.panel-placeholder { border-top: 1px solid var(--border); margin-top: var(--space-6); padding: var(--space-6) 0; }
-.panel-placeholder h3 { margin: var(--space-4) 0 var(--space-2); }
+.candidate-list { border: 0; border-top: 1px solid var(--border); padding: var(--space-4) 0; margin: var(--space-6) 0 0; min-width: 0; }
+.candidate-list legend { font-size: 13px; font-weight: 600; padding: 0 var(--space-2) 0 0; }
+.candidate-help { font-size: 12px; line-height: 1.5; }
+.candidate-list > .candidate-help { margin-bottom: var(--space-4); }
+.candidate-option { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3); border: 1px solid var(--border); border-radius: 8px; margin-bottom: var(--space-2); cursor: pointer; }
+.candidate-option:has(input:checked) { border-color: var(--primary); background: var(--background); }
+.candidate-option input { margin: 0; accent-color: var(--primary); }
+.candidate-name { display: block; font-size: 13px; font-weight: 500; }
+.candidate-hours { display: block; font-size: 12px; color: var(--muted); margin-top: var(--space-1); }
+.candidate-empty { border-top: 1px solid var(--border); padding: var(--space-6) 0; margin-top: var(--space-6); }
+.candidate-empty h3 { color: var(--warning); margin-bottom: var(--space-2); }
+.confirmation-note { margin-top: var(--space-3); }
 .primary { width: 100%; background: var(--primary); color: white; }
 .scaffold-note { margin: var(--space-6) 0 var(--space-12); font-size: 12px; }
 footer { display: flex; justify-content: space-between; gap: var(--space-4); border-top: 1px solid var(--border); padding: var(--space-6) 0; color: var(--muted); font-size: 11px; }

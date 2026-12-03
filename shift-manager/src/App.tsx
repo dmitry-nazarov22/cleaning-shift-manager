@@ -45,9 +45,9 @@ export default function App({ initialState }: { initialState?: Schedule }) {
           <div className="section-heading"><h2>{view === 'shifts' ? 'Päivän työvuorot' : 'Tiimi'}</h2><span>{view === 'shifts' ? `${state.shifts.length} vuoroa` : `${state.employees.length} työntekijää`}</span></div>
           {view === 'shifts' ? <ShiftList state={state} onReplace={(shift, element) => { trigger.current = element; setSelectedShift(shift) }} /> : <EmployeeList employees={state.employees} onAbsent={handleAbsence} />}
         </section>
-        {selectedShift && <ReplacementPanel shift={selectedShift} onClose={closePanel} />}
+        {selectedShift && <ReplacementPanel key={selectedShift.id} state={state} shift={selectedShift} onClose={closePanel} />}
       </div>
-      <p className="scaffold-note" role="status">{notice || 'Merkitse poissaolo Työntekijät-näkymässä. Sijaisvalinta ja tallennus toteutetaan seuraavaksi.'}</p>
+      <p className="scaffold-note" role="status">{notice || 'Merkitse poissaolo Työntekijät-näkymässä. Sijaisen vahvistus ja tallennus toteutetaan seuraavaksi.'}</p>
     </main>
     <footer>Vuoro — työnjohdon minidemo<span>Kaikki henkilöt ja kohteet ovat kuvitteellisia.</span></footer>
   </div>

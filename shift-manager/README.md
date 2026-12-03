@@ -18,6 +18,16 @@ npm run test:all
 
 `npm test` suorittaa vain rungon valmiit tarkistukset. `npm run test:pending` ja `npm run test:all` palauttavat tarkoituksella virhekoodin 1, kunnes liiketoiminnot toteutetaan. Testejä ei ole ohitettu eikä merkitty automaattisesti hyväksyttäviksi epäonnistumisiksi. Pelkkä vihreä `npm test` ei tarkoita sovelluksen olevan valmis.
 
+## Vaihe 2 valmis: sijaiskelpoisuus ja ehdokkaiden järjestys
+
+**Etsi sijainen** näyttää saatavilla olevat työntekijät, joilla ei ole päällekkäistä vuoroa. Peräkkäiset vuorot ovat sallittuja. Ehdokkaat järjestetään kohdepäivän varattujen minuuttien mukaan (myös valmistuneet vuorot), tasatilanteessa nimen mukaan. Muut päivät eivät vaikuta työkuormaan tai päällekkäisyyksiin. Tyhjä tulos näyttää suomenkielisen varoituksen ja vuoro jää avoimeksi.
+
+Testaa Sataman aulan sijaispaneeli: järjestys on Sara Niemi (0 h), Mika Laine (2 h), Anna Aalto (8 h). Olli Koski on poissa eikä tule ehdokkaaksi. Merkitse Anna poissaolevaksi ja avaa Ratapihankadun toimiston paneeli: mukana ovat Sara ja Mika, jonka edellinen vuoro päättyy täsmälleen klo 10.
+
+Ehdokkaan voi valita. Kohdevuoron vaihtaminen tyhjentää valinnan. **Vahvista sijainen** odottaa vaihetta 3, joten valinta ei vielä muuta varausta tai tilastoja.
+
+Nykytila: **22 aktiivista testiä läpäisee**, **8 odotettua epäonnistumista** koskee enää varaamista, tallennusta ja palautusta. Tuotantokooste ja ESLint läpäisevät. Ehdokkaiden järjestys ja valinta tarkistettiin myös selaimessa.
+
 ## Vaihe 1 valmis: poissaolot
 
 Työntekijät-näkymän **Merkitse poissaolo** pyytää ensin vahvistuksen, jossa näkyvät työntekijän nimi ja vapautuvien vuorojen määrä. Peruuttaminen säilyttää tiedot ennallaan. Hyväksyminen merkitsee työntekijän poissaolevaksi ja vapauttaa hänen kaikki odottavat vuoronsa. Valmistuneet vuorot sekä muiden työntekijöiden varaukset säilyvät. Avoimien vuorojen laskuri päivittyy heti ja onnistuminen ilmoitetaan suomeksi.
@@ -40,13 +50,12 @@ Ajoitussääntöjen ja tallennuksen testit päätyvät nimettyihin `NotImplement
 
 ## Toteuta seuraavaksi: Red → Green → Refactor
 
-1. Toteuta `src/domain/scheduling.ts` puhtaina funktioina. Poissaolo vapauttaa työntekijän kaikki odottavat vuorot ja säilyttää valmistuneet sekä muiden työntekijöiden vuorot. Älä muuta syötettä.
-2. Tarkista saatavuus ja saman päivän päällekkäisyydet. Välit ovat puoliavoimia: alku kuuluu vuoroon, loppu ei. Vierekkäiset vuorot ovat sallittuja. Eri päivien kellonajat eivät aiheuta ristiriitaa.
-3. Järjestä sopivat ehdokkaat kohdepäivän varattujen tuntien mukaan pienimmästä suurimpaan (myös valmistuneet tunnit), tasatilanteessa nimen mukaan. Ei ehdokkaita: jätä vuoro avoimeksi. Hylkää tuntemattomat tunnisteet, poissaolevat, päällekkäisyydet ja valmistuneen vuoron muutos.
-4. Toteuta tilastot ja kytke poissaolon kirjaus sekä sijaisen vahvistus React-tilaan. Tilastot tulee johtaa nykyisestä tilasta; laskurit päivittyvät jo poissaolon jälkeen. Lisää valittavat ehdokkaat ja tyhjän tuloksen varoitus paneeliin.
-5. Toteuta `src/persistence/storage.ts`: versionoitu avain `vuoro:demo:v1`, JSON-tallennus, rakenteen tarkistus, turvallinen paluu siemendataan ja palautus. Kytke sovelluksen käynnistys ja tilamuutokset tallennukseen. Käsittele myös selaimen tallennuksen estot.
-6. Kun yhden tiedoston kaikki sopimukset ovat vihreitä, nimeä `*.pending.test.*` tavalliseksi `*.test.*`-tiedostoksi. Päivitä samalla `test:pending`-komennon tiedostoluettelo. Lopuksi poista erottelu ja aja kaikki testit oletuskomennolla.
-7. Tarkista koko työnkulku selaimessa, tee pienet atomiset commitit ja julkaise vasta erillisestä luvasta.
+Poissaolot, kelpoisuussäännöt, työkuorman laskenta ja ehdokaslista ovat valmiita. Niiden testit ovat aktiivisissa `*.test.*`-tiedostoissa.
+
+1. Vaihe 3: toteuta `assignReplacement` ja `getStats`. Hylkää tuntemattomat tunnisteet, poissaolevat, päällekkäisyydet ja valmistuneen vuoron muutos. Tarkista kelpoisuus uudelleen vahvistuksessa, päivitä React-tila ja sulje paneeli onnistumisen jälkeen.
+2. Vaihe 4: toteuta `src/persistence/storage.ts`: versionoitu avain `vuoro:demo:v1`, JSON-tallennus, rakenteen tarkistus, turvallinen paluu siemendataan ja palautus. Kytke sovelluksen käynnistys ja tilamuutokset tallennukseen. Käsittele myös selaimen tallennuksen estot.
+3. Siirrä valmistuneet sopimukset `*.pending.test.*`-tiedostoista aktiivisiin testitiedostoihin. Päivitä `test:pending`-komennon luettelo, jos tiedosto tyhjenee. Lopuksi poista erottelu ja aja kaikki testit oletuskomennolla.
+4. Tarkista koko työnkulku selaimessa, tee pienet atomiset commitit ja julkaise vasta erillisestä luvasta.
 
 ## Rakenne
 
