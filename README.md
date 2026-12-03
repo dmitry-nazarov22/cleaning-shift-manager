@@ -19,6 +19,8 @@ Selaimessa kokeiltava minidemo siivousyrityksen päivittäiseen työnjohtoon.
 
 **Poikkeustilanne:** merkitse kaikki saatavilla olevat työntekijät poissaoleviksi ja avaa avoimen vuoron sijaispaneeli. Sopivien ehdokkaiden puuttumisesta ilmoitetaan ja vuoro jää avoimeksi. Tallennusvirheestä varoitetaan; käyttö voi jatkua sivun muistissa.
 
+Vuoroa painamalla avautuu tietokortti: aika, työntekijä, kuvitteellinen osoite, palvelu, pinta-ala ja työohje sekä työvoiman, tarvikkeiden ja laskutuksen arviot. Kustannukset ovat kuvitteellisia, alv 0 %.
+
 ## Tärkeimmät valinnat
 
 - **React, TypeScript ja Vite:** kevyt selainkäyttöliittymä ja tyypitetty tietomalli.
@@ -47,7 +49,7 @@ npm run lint
 npm run build
 ```
 
-**49 testiä** (Vitest ja React Testing Library) kattavat ajoitussäännöt, poissaolot, sijaisvalinnan, vahvistusten peruuttamisen, tilastot, tallennuksen ja palautuksen sekä virhetilanteet. Toteutus tehtiin testeistä lähtien atomisin committein.
+**58 testiä** (Vitest ja React Testing Library) kattavat ajoitussäännöt, poissaolot, sijaisvalinnan, vahvistusten peruuttamisen, tilastot, tallennuksen ja palautuksen sekä virhetilanteet. Toteutus tehtiin testeistä lähtien atomisin committein.
 
 Testit, lint ja tuotantokooste on tarkistettu. Selaimessa kokeiltiin myös varaamista, sivun latauksen yli säilyviä muutoksia ja demon palautusta.
 

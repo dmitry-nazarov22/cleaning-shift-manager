@@ -23,7 +23,7 @@ export function ReplacementPanel({ state, shift, onClose, onConfirm }: Props) {
 
     return (
         <section
-            className="replacement-panel"
+            className="context-panel replacement-panel"
             aria-label="Sijaisen valinta"
             onKeyDown={(event) => {
                 if (event.key === 'Escape') onClose()

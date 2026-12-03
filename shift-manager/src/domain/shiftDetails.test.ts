@@ -15,7 +15,9 @@ test('every demo shift has fictional location, service, work instructions and co
         expect(details?.materialsCostCents).toBeGreaterThanOrEqual(0)
         expect(details?.billingAmountCents).toBeGreaterThanOrEqual(0)
     }
-    expect(getShiftDetails('missing')).toBeUndefined()
+    for (const id of ['missing', '__proto__', 'toString']) {
+        expect(getShiftDetails(id)).toBeUndefined()
+    }
 })
 
 test('cost estimate uses shift duration and separates labor, materials and total', () => {

@@ -206,7 +206,7 @@ main {
     background: var(--background);
     font-size: 11px;
 }
-.replacement-panel {
+.context-panel {
     width: 320px;
     flex-shrink: 0;
     background: var(--surface);
@@ -223,7 +223,7 @@ main {
 .panel-heading .eyebrow {
     font-size: 10px;
 }
-.replacement-panel > h2 {
+.context-panel > h2 {
     margin: var(--space-4) 0 var(--space-2);
 }
 .candidate-list {
@@ -314,12 +314,85 @@ footer {
     color: var(--muted);
     font-size: 11px;
 }
+.shift-row {
+    cursor: pointer;
+}
+.shift-row:hover {
+    background: #fafafa;
+}
+.shift-title-button {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    background: transparent;
+    font: inherit;
+    text-align: left;
+}
+.shift-title-button:hover:not(:disabled) {
+    background: transparent;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.shift-details-panel {
+    width: 360px;
+}
+.shift-details-panel > .badge {
+    margin-top: var(--space-2);
+}
+.details-section {
+    margin: var(--space-6) 0 0;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border);
+}
+.details-section h3 {
+    margin-bottom: var(--space-4);
+}
+.details-section p {
+    font-size: 13px;
+}
+.details-list > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+.details-list > div:last-child {
+    margin-bottom: 0;
+}
+.details-list dt {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+.details-list dd {
+    margin: 0;
+    font-size: 13px;
+    text-align: right;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.details-list .details-total {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+}
+.details-total dt,
+.details-total dd {
+    font-weight: 600;
+    color: var(--text);
+}
+.details-section .details-note {
+    font-size: 11px;
+    margin-top: var(--space-4);
+}
+.shift-details-panel > .primary {
+    margin-top: var(--space-6);
+}
 @media (max-width: 1180px) {
-    .workspace:has(.replacement-panel) {
+    .workspace:has(.context-panel) {
         flex-direction: column;
     }
-    .workspace:has(.replacement-panel) .content-panel,
-    .replacement-panel {
+    .workspace:has(.context-panel) .content-panel,
+    .context-panel {
         width: 100%;
     }
 }

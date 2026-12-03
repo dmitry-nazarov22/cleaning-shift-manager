@@ -51,6 +51,7 @@ const detailsByShiftId: Record<string, ShiftDetails> = {
 }
 
 export function getShiftDetails(shiftId: string): ShiftDetails | undefined {
+    if (!Object.hasOwn(detailsByShiftId, shiftId)) return undefined
     const details = detailsByShiftId[shiftId]
     return details ? { ...details } : undefined
 }

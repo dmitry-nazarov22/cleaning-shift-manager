@@ -1,7 +1,8 @@
 import { useRef, useState } from 'react'
 import { createDemoData } from './data/demoData'
 import { assignReplacement, getStats, markAbsent } from './domain/scheduling'
-import type { Schedule, Shift } from './domain/models'
+import type { Schedule } from './domain/models'
+import { ShiftDetailsCard } from './components/ShiftDetailsCard'
 import { ShiftList } from './components/ShiftList'
 import { EmployeeList } from './components/EmployeeList'
 import { ReplacementPanel } from './components/ReplacementPanel'
@@ -13,12 +14,16 @@ export default function App({ initialState }: { initialState?: Schedule }) {
     const [storageWarning, setStorageWarning] = useState(false)
     const [notice, setNotice] = useState('')
     const [view, setView] = useState<'shifts' | 'employees'>('shifts')
-    const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
-    const trigger = useRef<HTMLButtonElement | null>(null)
+    const [activePanel, setActivePanel] = useState<{
+        type: 'details' | 'replacement'
+        shiftId: string
+    } | null>(null)
+    const selectedShift = state.shifts.find((shift) => shift.id === activePanel?.shiftId) ?? null
+    const trigger = useRef<HTMLElement | null>(null)
     const heading = useRef<HTMLHeadingElement>(null)
     const { total, open: openCount, completed: completedCount } = getStats(state)
     const closePanel = () => {
-        setSelectedShift(null)
+        setActivePanel(null)
         trigger.current?.focus()
     }
 
@@ -43,7 +48,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
             setState(createDemoData())
             setStorageWarning(true)
         }
-        setSelectedShift(null)
+        setActivePanel(null)
         setView('shifts')
         setNotice('Demo palautettu alkuperäiseen tilaan.')
         heading.current?.focus()
@@ -70,7 +75,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
             const employee = next.employees.find((item) => item.id === employeeId)!
             commitSchedule(next)
             setNotice(`${employee.name} vahvistettu sijaiseksi: ${selectedShift.site}`)
-            setSelectedShift(null)
+            setActivePanel(null)
             // The original replacement button disappears after assignment.
             heading.current?.focus()
             return null
@@ -108,7 +113,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
                     aria-current={view === 'shifts' ? 'page' : undefined}
                     onClick={() => {
                         setView('shifts')
-                        setSelectedShift(null)
+                        setActivePanel(null)
                     }}
                 >
                     Työvuorot
@@ -117,7 +122,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
                     aria-current={view === 'employees' ? 'page' : undefined}
                     onClick={() => {
                         setView('employees')
-                        setSelectedShift(null)
+                        setActivePanel(null)
                     }}
                 >
                     Työntekijät
@@ -175,9 +180,18 @@ export default function App({ initialState }: { initialState?: Schedule }) {
                         {view === 'shifts' ? (
                             <ShiftList
                                 state={state}
+                                selectedDetailsId={
+                                    activePanel?.type === 'details'
+                                        ? (selectedShift?.id ?? null)
+                                        : null
+                                }
+                                onDetails={(shift, element) => {
+                                    trigger.current = element
+                                    setActivePanel({ type: 'details', shiftId: shift.id })
+                                }}
                                 onReplace={(shift, element) => {
                                     trigger.current = element
-                                    setSelectedShift(shift)
+                                    setActivePanel({ type: 'replacement', shiftId: shift.id })
                                 }}
                             />
                         ) : (
@@ -187,7 +201,18 @@ export default function App({ initialState }: { initialState?: Schedule }) {
                             />
                         )}
                     </section>
-                    {selectedShift && (
+                    {selectedShift && activePanel?.type === 'details' && (
+                        <ShiftDetailsCard
+                            key={selectedShift.id}
+                            state={state}
+                            shift={selectedShift}
+                            onClose={closePanel}
+                            onReplace={() =>
+                                setActivePanel({ type: 'replacement', shiftId: selectedShift.id })
+                            }
+                        />
+                    )}
+                    {selectedShift && activePanel?.type === 'replacement' && (
                         <ReplacementPanel
                             key={selectedShift.id}
                             state={state}

@@ -15,13 +15,13 @@ npm run dev
 
 | Komento | Tarkoitus |
 | --- | --- |
-| `npm test` | Kaikki 49 testiä |
+| `npm test` | Kaikki 58 testiä |
 | `npm run test:watch` | Testit muutoksia seuraten |
 | `npm run test:all` | Sama koko testijoukko |
 | `npm run lint` | ESLint |
 | `npm run build` | TypeScript-tarkistus ja kooste kansioon `dist/` |
 
-**Tarkistettu 3.12.2026:** 49 testiä, tuotantokooste ja ESLint hyväksytty. Ei ohitettuja testejä, hyväksyttyjä epäonnistumisia tai erillistä keskeneräisten testien komentoa. Selaimessa tarkistettiin ehdokkaiden valinta, vahvistaminen, tallennus sivun latauksen yli sekä palautuksen hyväksyminen ja peruuttaminen.
+**Tarkistettu 3.12.2026:** 58 testiä, tuotantokooste ja ESLint hyväksytty. Ei ohitettuja testejä, hyväksyttyjä epäonnistumisia tai erillistä keskeneräisten testien komentoa. Selaimessa tarkistettiin ehdokkaiden valinta, vahvistaminen, tallennus sivun latauksen yli sekä palautuksen hyväksyminen ja peruuttaminen.
 
 ## Kokeile
 
@@ -48,6 +48,14 @@ npm run dev
 | Vahvistus | Tarkistaa kelpoisuuden uudelleen. Hylkää tuntemattomat tunnisteet, poissaolot, päällekkäisyydet sekä valmistuneen tai jo varatun vuoron muuttamisen |
 | Onnistuminen | Päivittää vuoron ja tilastot, sulkee paneelin ja siirtää fokuksen sivun otsikkoon. Epäonnistuminen säilyttää tiedot ja näyttää suomenkielisen virheen |
 
+## Vuoron tiedot
+
+Vuoron rivi tai kohteen nimipainike avaa tietokortin. Näppäimistöllä kortti avataan Enterillä ja suljetaan Escapella; sulkeminen palauttaa fokuksen avaajaan. Avoimen vuoron kortista voi siirtyä sijaisvalintaan. Vain yksi paneeli näkyy kerrallaan.
+
+Kortti näyttää nykyisen varauksen, ajan ja keston, kuvitteellisen osoitteen, palvelun, pinta-alan ja työohjeen. Kustannusarvio erottaa tuntikustannuksen, kestoon perustuvan työvoimakustannuksen, tarvikkeet, yhteissumman ja laskutusarvion. Rahat lasketaan sentteinä ja näytetään suomalaisessa muodossa, alv 0 %.
+
+Kohdetiedot ovat erillisessä `src/data/shiftDetails.ts`-aineistossa, joten aiemmin tallennetut poissaolot ja varaukset säilyvät. Tuntemattomalle kohteelle näytetään vuoron perustiedot ja ilmoitus puuttuvista lisätiedoista.
+
 ## Tallennus
 
 - **Paikka:** selaimen `localStorage`, avain `vuoro:demo:v1`. Tiedot ovat selain- ja osoitekohtaisia; paikallinen esikatselu ja Vercel-demo käyttävät eri tallennuksia. Ei reaaliaikaista välilehtisynkronointia.
@@ -60,8 +68,8 @@ npm run dev
 | Sijainti | Vastuu |
 | --- | --- |
 | `src/domain/` | Tyypit, puhtaat ajoitusfunktiot sekä poissaolo-, kelpoisuus-, työkuorma-, varaus- ja tilastotestit |
-| `src/data/` | Tuoreet kopiot kuvitteellisesta siemendatasta ja sen testit |
-| `src/components/` | Vuorot, työntekijät ja kontekstuaalinen sijaispaneeli |
+| `src/data/` | Tuoreet siemendatakopiot, kuvitteelliset kohde- ja kustannustiedot sekä testit |
+| `src/components/` | Vuorot, työntekijät, vuoron tietokortti ja kontekstuaalinen sijaispaneeli |
 | `src/persistence/` | Tallennus, validointi, palautus sekä virheellisten tietojen ja estyneen tallennuksen testit |
 | `src/App.tsx` | React-tila, tapahtumat ja tallennus. `initialState` mahdollistaa hallitut testit |
 | `src/App*.test.tsx` | Työnkulut, hyväksyminen ja peruuttaminen, virheviestit, fokus, tilastot ja uudelleenavaus |
