@@ -1,4 +1,6 @@
-# Vuoro
+# Vuoro – tekniset lisätiedot
+
+[Projektin esittely ja tehtävän palautustiedot](../README.md)
 
 Siivouspalveluiden työnjohdon minidemo. Kuvitteellinen esimerkkipäivä: **perjantai 4.12.2026**.
 
@@ -70,7 +72,7 @@ npm run dev
 
 | Root Directory | Asennus | Kooste | Tuloskansio |
 | --- | --- | --- | --- |
-| Repositorion juuri | `npm ci`; `postinstall` asentaa sovelluksen riippuvuudet | `npm run build` | `shift-manager/dist` (`vercel.json`) |
+| Repositorion juuri | `npm ci`; `postinstall` asentaa sovelluksen riippuvuudet | `npm run build` | `dist` repositorion juuressa (`vercel.json`) |
 | `shift-manager` | `npm ci` | `npm run build` | `dist` |
 
 Ei ympäristömuuttujia tai taustapalvelinta. Paikalliset tarkistukset eivät julkaise muutoksia; GitHubiin lähettäminen ja julkaisu tehdään erillisestä luvasta.
