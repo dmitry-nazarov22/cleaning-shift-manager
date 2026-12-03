@@ -20,11 +20,11 @@ npm run test:all
 
 ## Vaihe 1 valmis: poissaolot
 
-Työntekijät-näkymän **Merkitse poissaolo** merkitsee työntekijän poissaolevaksi ja vapauttaa hänen kaikki odottavat vuoronsa. Valmistuneet vuorot sekä muiden työntekijöiden varaukset säilyvät. Avoimien vuorojen laskuri päivittyy heti ja onnistuminen ilmoitetaan suomeksi.
+Työntekijät-näkymän **Merkitse poissaolo** pyytää ensin vahvistuksen, jossa näkyvät työntekijän nimi ja vapautuvien vuorojen määrä. Peruuttaminen säilyttää tiedot ennallaan. Hyväksyminen merkitsee työntekijän poissaolevaksi ja vapauttaa hänen kaikki odottavat vuoronsa. Valmistuneet vuorot sekä muiden työntekijöiden varaukset säilyvät. Avoimien vuorojen laskuri päivittyy heti ja onnistuminen ilmoitetaan suomeksi.
 
-Testaa: merkitse Anna Aalto poissaolevaksi. Avoimia vuoroja tulee 3; Ratapihankadun toimisto ja Koivulan koulu ovat ilman työntekijää. Klinikka Valon valmistunut vuoro pysyy Annalla ja Kauppakeskus Aava Mikalla. Näkymän vaihtaminen säilyttää muutoksen, mutta sivun lataaminen palauttaa alkutilan, kunnes tallennus toteutetaan.
+Testaa: merkitse Anna Aalto poissaolevaksi ja hyväksy vahvistus. Avoimia vuoroja tulee 3; Ratapihankadun toimisto ja Koivulan koulu ovat ilman työntekijää. Klinikka Valon valmistunut vuoro pysyy Annalla ja Kauppakeskus Aava Mikalla. Näkymän vaihtaminen säilyttää muutoksen, mutta sivun lataaminen palauttaa alkutilan, kunnes tallennus toteutetaan.
 
-Nykytila: **8 aktiivista testiä läpäisee**, **16 keskeneräisten toimintojen testiä epäonnistuu odotetusti**. Tuotantokooste ja ESLint läpäisevät. Poissaolon yksikkö- ja käyttöliittymäsopimukset on siirretty aktiivisiin `absence.test.ts`- ja `App.absence.test.tsx`-tiedostoihin. Mukana ovat myös toistuvan poissaolon turvallisuus ja tuntemattoman työntekijän hylkäys.
+Nykytila: **9 aktiivista testiä läpäisee**, **16 keskeneräisten toimintojen testiä epäonnistuu odotetusti**. Tuotantokooste ja ESLint läpäisevät. Poissaolon yksikkö- ja käyttöliittymäsopimukset on siirretty aktiivisiin `absence.test.ts`- ja `App.absence.test.tsx`-tiedostoihin. Mukana ovat myös toistuvan poissaolon turvallisuus ja tuntemattoman työntekijän hylkäys.
 
 ## Tarkistettu lähtötilanne 3.12.2026 (alkuperäinen runko)
 

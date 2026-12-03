@@ -20,6 +20,9 @@ export default function App({ initialState }: { initialState?: Schedule }) {
   const handleAbsence = (employeeId: string) => {
     const employee = state.employees.find(item => item.id === employeeId)
     if (!employee) return
+    const pendingCount = state.shifts.filter(shift => shift.employeeId === employeeId && shift.status === 'pending').length
+    const confirmed = window.confirm(`Merkitäänkö ${employee.name} poissaolevaksi?\n\nVapautettavia odottavia työvuoroja: ${pendingCount}. Valmistuneet vuorot säilyvät ennallaan.`)
+    if (!confirmed) return
     setState(current => markAbsent(current, employeeId))
     setNotice(`${employee.name} merkitty poissaolevaksi`)
   }
