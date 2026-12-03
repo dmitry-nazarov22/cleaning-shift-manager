@@ -2,9 +2,7 @@
 
 Selaimessa kokeiltava minidemo siivousyrityksen päivittäiseen työnjohtoon.
 
-**Demo:** linkki lisätään onnistuneen Vercel-julkaisun jälkeen. Käyttäjätunnuksia ei tarvita.
-
-**Lähdekoodi:** [GitHub](https://github.com/dmitry-nazarov22/cleaning-shift-manager)
+**Demo:** [Kokeile Vuoroa](https://cleaning-shift-manager-delta.vercel.app) · Käyttäjätunnuksia ei tarvita.
 
 ## Ratkaistu ongelma
 
@@ -17,8 +15,6 @@ Selaimessa kokeiltava minidemo siivousyrityksen päivittäiseen työnjohtoon.
 3. Valitse Sara Niemi ja paina **Vahvista sijainen**. Vuoro vahvistuu ja avoimien vuorojen määrä päivittyy.
 4. Lataa sivu uudelleen: muutokset säilyvät. **Palauta demo** palauttaa alkutilan vahvistuksen jälkeen.
 
-**Poikkeustilanne:** merkitse kaikki saatavilla olevat työntekijät poissaoleviksi ja avaa avoimen vuoron sijaispaneeli. Sopivien ehdokkaiden puuttumisesta ilmoitetaan ja vuoro jää avoimeksi. Tallennusvirheestä varoitetaan; käyttö voi jatkua sivun muistissa.
-
 Vuoroa painamalla avautuu tietokortti: aika, työntekijä, kuvitteellinen osoite, palvelu, pinta-ala ja työohje sekä työvoiman, tarvikkeiden ja laskutuksen arviot. Kustannukset ovat kuvitteellisia, alv 0 %.
 
 ## Tärkeimmät valinnat
@@ -27,8 +23,6 @@ Vuoroa painamalla avautuu tietokortti: aika, työntekijä, kuvitteellinen osoite
 - **Erilliset ajoitusfunktiot:** kelpoisuus ja työkuorman mukainen järjestys ovat testattavia ja selitettävissä. Vierekkäiset vuorot sallitaan.
 - **Selaimen paikallinen tallennus:** demo toimii ilman palvelinta, kirjautumista tai ympäristömuuttujia. Tiedot ovat selain- ja osoitekohtaisia.
 - **Suomenkielinen, pelkistetty käyttöliittymä:** päivän vuorot, työntekijät ja tarvittaessa avautuva sijaispaneeli.
-
-Kaikki henkilöt ja kohteet ovat kuvitteellisia. Demo käyttää kiinteää esimerkkipäivää 4.12.2026. Siinä ei ole oikeita henkilötietoja, luottamuksellista aineistoa tai yhteyksiä yritysjärjestelmiin.
 
 ## Käynnistys
 
@@ -57,10 +51,6 @@ Testit, lint ja tuotantokooste on tarkistettu. Selaimessa kokeiltiin myös varaa
 
 Ydintyönkulku on toteutettu. Poissaolo koskee koko demoaineiston odottavia vuoroja; päivämäärävälejä ei valita. Ajoitussäännöt eivät huomioi matka-aikoja, yövuoroja, lepoaikoja, osaamisvaatimuksia tai työehtosopimuksia. Ei palkkalaskentaa, aikajanaa tai kannattavuuslaskuria.
 
-Tuotantokäyttö vaatisi muun muassa kirjautumisen, palvelimen ja tietokannan sekä monen käyttäjän synkronoinnin. Julkaisun toimivuus tarkistetaan vielä Vercelissä.
+Tuotantokäyttö vaatisi muun muassa kirjautumisen, palvelimen ja tietokannan sekä monen käyttäjän synkronoinnin.
 
-## Julkaisu
-
-Vercel: **Root Directory = repositorion juuri**, **Build Command = `npm run build`**, **Output Directory = `dist`**. Koontikomento ja tuloskansio ovat myös `vercel.json`-tiedostossa. Juuren tuotantokooste syntyy kansioon `dist/`.
-
-[Tekniset lisätiedot: säännöt, tallennus, rakenne ja vaihtoehtoinen julkaisuhakemisto](shift-manager/README.md)
+[Tekniset lisätiedot: säännöt, tallennus ja rakenne](shift-manager/README.md)
