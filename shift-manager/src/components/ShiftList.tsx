@@ -12,7 +12,7 @@ export function ShiftList({ state, onReplace }: Props) {
       <span className={`badge ${completed ? 'success' : employee ? 'neutral' : 'warning'}`}>
         {completed ? 'Valmis' : employee ? 'Vahvistettu' : 'Avoin'}
       </span>
-      {!completed && <button className="quiet" aria-label={`Etsi sijainen: ${shift.site}`} onClick={event => onReplace(shift, event.currentTarget)}>Etsi sijainen <span aria-hidden="true">↗</span></button>}
+      {!completed && shift.employeeId === null && <button className="quiet" aria-label={`Etsi sijainen: ${shift.site}`} onClick={event => onReplace(shift, event.currentTarget)}>Etsi sijainen <span aria-hidden="true">↗</span></button>}
     </article>
   })}</div>
 }

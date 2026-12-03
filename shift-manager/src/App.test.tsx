@@ -8,6 +8,8 @@ test('Finnish shift and employee views are reachable through horizontal navigati
   render(<App />)
   expect(screen.getByRole('heading', { name: 'Työvuorot' })).toBeVisible()
   expect(screen.getByLabelText('Avoimet vuorot')).toHaveTextContent('1')
+  expect(screen.getAllByRole('button', { name: /^Etsi sijainen:/ })).toHaveLength(1)
+  expect(screen.getByRole('button', { name: 'Etsi sijainen: Sataman aula' })).toBeVisible()
   await user.click(screen.getByRole('button', { name: 'Työntekijät' }))
   expect(screen.getByRole('heading', { name: 'Työntekijät' })).toBeVisible()
   expect(screen.getByText('Anna Aalto')).toBeVisible()
