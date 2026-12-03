@@ -24,3 +24,20 @@ export interface ScheduleStats {
     open: number
     completed: number
 }
+
+export interface ShiftDetails {
+    address: string
+    service: string
+    areaSquareMeters: number
+    hourlyLaborCostCents: number
+    materialsCostCents: number
+    billingAmountCents: number
+    instructions: string
+}
+
+export interface ShiftCostEstimate {
+    durationMinutes: number
+    laborCostCents: number
+    materialsCostCents: number
+    totalCostCents: number
+}
