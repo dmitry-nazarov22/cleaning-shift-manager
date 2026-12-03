@@ -1,75 +1,68 @@
-# React + TypeScript + Vite
+# Vuoro – työnjohdon minidemo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Vuoro auttaa siivouspalveluiden työnjohtoa hahmottamaan päivän vuorot ja reagoimaan poissaoloihin. Tämä versio on seuraavan toteutuskerran TDD-runko, ei valmis työnjohtojärjestelmä.
 
-Currently, two official plugins are available:
+## Käynnistys ja tarkistukset
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Käytä Node.js 22.19+ ja npm 10+. Aja komennot tässä `shift-manager/`-kansiossa:
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```sh
+npm ci
+npm run dev
+npm test
+npm run lint
+npm run build
+npm run test:pending
+npm run test:all
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+`npm test` suorittaa vain rungon valmiit tarkistukset. `npm run test:pending` ja `npm run test:all` palauttavat tarkoituksella virhekoodin 1, kunnes liiketoiminnot toteutetaan. Testejä ei ole ohitettu eikä merkitty automaattisesti hyväksyttäviksi epäonnistumisiksi. Pelkkä vihreä `npm test` ei tarkoita sovelluksen olevan valmis.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Tarkistettu lähtötilanne 3.12.2026
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+| Tarkistus | Tulos |
+| --- | --- |
+| Rungon testit | 4 hyväksyttyä: testiympäristö, siemendata, navigointi, paneelin avaaminen/sulkeminen ja fokuksen palautus |
+| Keskeneräisten toimintojen testit | 18 odotettua epäonnistumista: 10 ajoitussääntöä, 3 tallennussopimusta, 5 käyttöliittymätyönkulkua |
+| TypeScript ja tuotantokooste | Hyväksytty |
+| ESLint | Hyväksytty |
+| Selainkatselmus | Työpöytänäkymä, sijaispaneeli ja kapea 390 px:n näkymä tarkistettu |
 
-```
+Ajoitussääntöjen ja tallennuksen testit päätyvät nimettyihin `NotImplementedError`-paikkamerkkeihin. Hylättävien varausten testi odottaa täsmällistä liiketoimintavirhettä, joten paikkamerkin heittämä virhe ei vahingossa läpäise sitä. Käyttöliittymätestit epäonnistuvat puuttuviin tilamuutoksiin, ehdokasvalintaan ja varoitukseen. Nämä ovat odotettuja puutteita. Koontivirhe, moduulin latausvirhe, rungon testin epäonnistuminen tai uusi virhe näiden ulkopuolella on odottamaton ja korjataan heti. Lukumäärän vertaaminen yksin ei riitä: tarkista myös epäonnistumisen syy.
+
+## Toteuta seuraavaksi: Red → Green → Refactor
+
+1. Toteuta `src/domain/scheduling.ts` puhtaina funktioina. Poissaolo vapauttaa työntekijän kaikki odottavat vuorot ja säilyttää valmistuneet sekä muiden työntekijöiden vuorot. Älä muuta syötettä.
+2. Tarkista saatavuus ja saman päivän päällekkäisyydet. Välit ovat puoliavoimia: alku kuuluu vuoroon, loppu ei. Vierekkäiset vuorot ovat sallittuja. Eri päivien kellonajat eivät aiheuta ristiriitaa.
+3. Järjestä sopivat ehdokkaat kohdepäivän varattujen tuntien mukaan pienimmästä suurimpaan (myös valmistuneet tunnit), tasatilanteessa nimen mukaan. Ei ehdokkaita: jätä vuoro avoimeksi. Hylkää tuntemattomat tunnisteet, poissaolevat, päällekkäisyydet ja valmistuneen vuoron muutos.
+4. Toteuta tilastot ja kytke poissaolon kirjaus sekä sijaisen vahvistus React-tilaan. Tilastot tulee johtaa nykyisestä tilasta; rungon nykyiset laskurit näyttävät vain alkutilaa. Lisää valittavat ehdokkaat ja tyhjän tuloksen varoitus paneeliin.
+5. Toteuta `src/persistence/storage.ts`: versionoitu avain `vuoro:demo:v1`, JSON-tallennus, rakenteen tarkistus, turvallinen paluu siemendataan ja palautus. Kytke sovelluksen käynnistys ja tilamuutokset tallennukseen. Käsittele myös selaimen tallennuksen estot.
+6. Kun yhden tiedoston kaikki sopimukset ovat vihreitä, nimeä `*.pending.test.*` tavalliseksi `*.test.*`-tiedostoksi. Päivitä samalla `test:pending`-komennon tiedostoluettelo. Lopuksi poista erottelu ja aja kaikki testit oletuskomennolla.
+7. Tarkista koko työnkulku selaimessa, tee pienet atomiset commitit ja julkaise vasta erillisestä luvasta.
+
+## Rakenne
+
+- `src/domain/`: tyypit, ajoitusrajapinnat ja sääntötestit.
+- `src/data/`: aina uuden kopion palauttava kuvitteellinen siemendata.
+- `src/components/`: vuorot, työntekijät ja kontekstuaalinen sijaispaneeli.
+- `src/persistence/`: paikallisen tallennuksen rajapinta ja sopimustestit.
+- `src/App.tsx`: toimiva näkymänvaihto ja paneelin avaus; `initialState` mahdollistaa hallitut testit.
+- `src/index.css`: keskitetyt värit, välit ja typografia; `src/App.css`: asettelu.
+
+FrameScoutin paikallisen projektin vaalea teema toimii pohjana: `#f5f5f5`, `#fff`, `#222`, `#666` ja `#ddd`, pyöristetyt pinnat ja kevyt rajaus. Vihreä, punainen ja meripihka on varattu tiloille. Ei sivupalkkia eikä toimimattomia asiakas- tai raporttinäkymiä.
+
+## Julkaisu Verceliin
+
+Nykyisiä Vercel-asetuksia ei muutettu etäpalvelussa eikä GitHubiin lähetetty muutoksia.
+
+- Jos Vercelin Root Directory on repositorion juuri: `npm ci` asentaa sovelluksen `postinstall`-komennolla, `npm run build` tekee koosteen ja juuren `vercel.json` osoittaa kansioon `shift-manager/dist`.
+- Jos Root Directory on `shift-manager`: käytä `npm ci`, `npm run build` ja tuloskansiota `dist`.
+- Ympäristömuuttujia tai taustapalvelinta ei tarvita. Testien punainen vaihe ei estä tuotantokoostetta, koska koontikomento ei suorita testejä.
+
+## Rajaukset
+
+Esimerkkipäivä on aina perjantai 4.12.2026, ja kaikki nimet sekä kohteet ovat kuvitteellisia. Poissaolo koskee tässä demossa koko aineiston odottavia vuoroja; päivämäärävälejä ei vielä mallinneta. Vuorot ovat saman päivän sisällä, paikallisia kellonaikoja. Matka-aikoja, yövuoroja, lepoaikoja, osaamisvaatimuksia, työehtosopimuksia ja palkkalaskentaa ei arvioida.
+
+Ei kirjautumista, palvelinta, monen käyttäjän synkronointia tai pysyvää tietokantaa. Paikallinen tallennus ja palautus ovat vielä toteuttamatta. Siksi rungon poissaolo-, vahvistus- ja palautuspainikkeet ovat pois käytöstä ja keskeneräisyys kerrotaan näkymässä. Aikajana ja kannattavuuslaskuri jäävät tämän rungon ulkopuolelle.
+
+Alkuperäisessä repositoriossa juuren `node_modules`-tiedostoja oli jo versionhallinnassa. Niitä ei poistettu tästä työstä; juuren uusi ohitustiedosto estää uusien riippuvuustiedostojen lisäämisen, mutta jo seurattujen siivous kannattaa tehdä myöhemmin omana huoltocommittinaan.
