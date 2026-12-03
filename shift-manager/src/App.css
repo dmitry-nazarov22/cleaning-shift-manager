@@ -54,6 +54,7 @@ main { padding-top: var(--space-12); min-height: 72vh; }
 .candidate-empty h3 { color: var(--warning); margin-bottom: var(--space-2); }
 .assignment-error { color: var(--danger); font-size: 12px; margin-bottom: var(--space-4); }
 .primary { width: 100%; background: var(--primary); color: white; }
+.storage-warning { margin-top: var(--space-6); padding: var(--space-4); border-radius: 8px; background: var(--warning-bg); color: var(--warning); font-size: 13px; }
 .scaffold-note { margin: var(--space-6) 0 var(--space-12); font-size: 12px; }
 footer { display: flex; justify-content: space-between; gap: var(--space-4); border-top: 1px solid var(--border); padding: var(--space-6) 0; color: var(--muted); font-size: 11px; }
 @media (max-width: 1180px) {

@@ -9,7 +9,6 @@
     "dev": "npm --prefix shift-manager run dev",
     "build": "npm --prefix shift-manager run build",
     "test": "npm --prefix shift-manager test",
-    "test:pending": "npm --prefix shift-manager run test:pending",
     "lint": "npm --prefix shift-manager run lint",
     "postinstall": "npm --prefix shift-manager ci"
   }

@@ -5,10 +5,12 @@ import type { Schedule, Shift } from './domain/models'
 import { ShiftList } from './components/ShiftList'
 import { EmployeeList } from './components/EmployeeList'
 import { ReplacementPanel } from './components/ReplacementPanel'
+import { loadSchedule, resetSchedule, saveSchedule } from './persistence/storage'
 import './App.css'
 
 export default function App({ initialState }: { initialState?: Schedule }) {
-  const [state, setState] = useState(() => initialState ?? createDemoData())
+  const [state, setState] = useState(() => initialState ?? loadSchedule())
+  const [storageWarning, setStorageWarning] = useState(false)
   const [notice, setNotice] = useState('')
   const [view, setView] = useState<'shifts' | 'employees'>('shifts')
   const [selectedShift, setSelectedShift] = useState<Shift | null>(null)
@@ -17,13 +19,39 @@ export default function App({ initialState }: { initialState?: Schedule }) {
   const { total, open: openCount, completed: completedCount } = getStats(state)
   const closePanel = () => { setSelectedShift(null); trigger.current?.focus() }
 
+  const commitSchedule = (next: Schedule) => {
+    setState(next)
+    try {
+      saveSchedule(next)
+      setStorageWarning(false)
+    } catch {
+      setStorageWarning(true)
+    }
+  }
+
+  const handleReset = () => {
+    if (!window.confirm('Palautetaanko alkuperäinen demo? Demoon tehdyt muutokset poistuvat.')) return
+    try {
+      setState(resetSchedule())
+      setStorageWarning(false)
+    } catch {
+      // Reset remains usable in memory even when browser storage is blocked.
+      setState(createDemoData())
+      setStorageWarning(true)
+    }
+    setSelectedShift(null)
+    setView('shifts')
+    setNotice('Demo palautettu alkuperäiseen tilaan.')
+    heading.current?.focus()
+  }
+
   const handleAbsence = (employeeId: string) => {
     const employee = state.employees.find(item => item.id === employeeId)
     if (!employee) return
     const pendingCount = state.shifts.filter(shift => shift.employeeId === employeeId && shift.status === 'pending').length
     const confirmed = window.confirm(`Merkitäänkö ${employee.name} poissaolevaksi?\n\nVapautettavia odottavia työvuoroja: ${pendingCount}. Valmistuneet vuorot säilyvät ennallaan.`)
     if (!confirmed) return
-    setState(current => markAbsent(current, employeeId))
+    commitSchedule(markAbsent(state, employeeId))
     setNotice(`${employee.name} merkitty poissaolevaksi`)
   }
 
@@ -32,7 +60,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
     try {
       const next = assignReplacement(state, selectedShift.id, employeeId)
       const employee = next.employees.find(item => item.id === employeeId)!
-      setState(next)
+      commitSchedule(next)
       setNotice(`${employee.name} vahvistettu sijaiseksi: ${selectedShift.site}`)
       setSelectedShift(null)
       // The original replacement button disappears after assignment.
@@ -58,7 +86,7 @@ export default function App({ initialState }: { initialState?: Schedule }) {
       <button aria-current={view === 'employees' ? 'page' : undefined} onClick={() => { setView('employees'); setSelectedShift(null) }}>Työntekijät</button>
     </nav>
     <main id="main">
-      <div className="page-heading"><div><p className="eyebrow">Perjantai 4. joulukuuta 2026</p><h1 ref={heading} tabIndex={-1}>{view === 'shifts' ? 'Työvuorot' : 'Työntekijät'}</h1><p>Päivän työt. Selkeä kokonaiskuva.</p></div><button disabled title="Demon palautus toteutetaan seuraavaksi">Palauta demo</button></div>
+      <div className="page-heading"><div><p className="eyebrow">Perjantai 4. joulukuuta 2026</p><h1 ref={heading} tabIndex={-1}>{view === 'shifts' ? 'Työvuorot' : 'Työntekijät'}</h1><p>Päivän työt. Selkeä kokonaiskuva.</p></div><button onClick={handleReset}>Palauta demo</button></div>
       <div className="stats" aria-label="Päivän yhteenveto">
         <div><span>Vuoroja tänään</span><strong>{total}</strong></div>
         <div><span>Avoimet vuorot</span><strong className="warning-text" aria-label="Avoimet vuorot">{openCount}</strong></div>
@@ -71,7 +99,8 @@ export default function App({ initialState }: { initialState?: Schedule }) {
         </section>
         {selectedShift && <ReplacementPanel key={selectedShift.id} state={state} shift={selectedShift} onClose={closePanel} onConfirm={handleAssignment} />}
       </div>
-      <p className="scaffold-note" role="status">{notice || 'Merkitse poissaolo Työntekijät-näkymässä. Tallennus ja demon palautus toteutetaan seuraavaksi.'}</p>
+      {storageWarning && <p className="storage-warning" role="alert">Muutoksia ei voitu tallentaa. Ne säilyvät vain tämän sivun avaamisen ajan.</p>}
+      <p className="scaffold-note" role="status">{notice || 'Muutokset tallennetaan tähän selaimeen. Palauta demo aloittaaksesi alusta.'}</p>
     </main>
     <footer>Vuoro — työnjohdon minidemo<span>Kaikki henkilöt ja kohteet ovat kuvitteellisia.</span></footer>
   </div>
